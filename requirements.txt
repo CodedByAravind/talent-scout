@@ -4,3 +4,4 @@ langchain-google-genai
 pydantic
 python-dotenv
 requests
+streamlit

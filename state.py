@@ -1,5 +1,6 @@
 """Everything the graph remembers, plus the shapes the LLM must answer in."""
-from typing import Literal, Optional, TypedDict
+import operator
+from typing import Annotated, Literal, Optional, TypedDict
 
 from pydantic import BaseModel, Field
 
@@ -80,8 +81,9 @@ class ScoutState(TypedDict, total=False):
     qa: list[dict]           # [{"question": ..., "answer": ...}]
     clarify_rounds: int      # stops us asking forever
     postings: list[dict]     # de-duplicated job ads
-    reviews: dict            # posting id -> {"relevant": bool, "skills": [...]}
+    plan: dict               # {"titles": [...], "location": str}, approved by the user
+    reviews: Annotated[dict, operator.or_]  # posting id -> review; parallel batches merge
     ads_matched: int         # largest total Adzuna reported for one title
     retries: int             # how many times the search was broadened
-    notes: list[str]         # assumptions and errors, for the brief's run notes
+    notes: Annotated[list[str], operator.add]  # nodes return only their NEW notes
     brief: dict              # the final result

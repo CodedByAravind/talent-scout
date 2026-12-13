@@ -8,7 +8,7 @@ CURRENCY = {"in": "INR", "us": "USD", "gb": "GBP", "au": "AUD", "ca": "CAD", "sg
             "nz": "NZD", "za": "ZAR", "br": "BRL", "mx": "MXN", "pl": "PLN", "ch": "CHF"}
 ALIASES = {"postgres": "postgresql", "js": "javascript", "reactjs": "react", "react.js": "react",
            "node": "node.js", "nodejs": "node.js", "powerbi": "power bi", "ms excel": "excel",
-           "microsoft excel": "excel", "golang": "go", "k8s": "kubernetes",
+           "microsoft excel": "excel", "golang": "go", "c/c++": "c++", "k8s": "kubernetes",
            "amazon web services": "aws"}
 MIN_SALARIES = 5
 KNOWN_SKILLS = ["python", "java", "javascript", "typescript", "sql", "c++", "c#", "react",
@@ -60,9 +60,16 @@ def skill_counts(jobs: list[dict], reviews: dict) -> list[tuple[str, int]]:
     return counts.most_common(10)
 
 
+def company_name(name: str) -> str:
+    """"Oracle Corporation" and "Oracle" are one employer."""
+    short = re.sub(r"[,\s]+(corporation|corp|incorporated|inc|llc|ltd|limited|pvt)\.?$", "",
+                   name.strip(), flags=re.I)
+    return re.sub(r"[,\s]+(pvt|private)\.?$", "", short, flags=re.I)
+
+
 def market_stats(jobs: list[dict], reviews: dict, country: str) -> dict:
     week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
-    employers = Counter(j["company"] for j in jobs if j["company"] != "Unknown")
+    employers = Counter(company_name(j["company"]) for j in jobs if j["company"] != "Unknown")
     return {
         "relevant_postings": len(jobs),
         "posted_last_7_days": sum(j["created"][:10] >= week_ago for j in jobs),
