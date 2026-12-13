@@ -1,57 +1,57 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "summary": "In Bangalore, the market for Data Analyst shows moderate activity with 42 relevant postings and 13 posted in the last 7 days. Eurofins GSC IT DC leads hiring with 4 postings, while top skills requested include power bi and sql. Only 5 percent of ads disclose salary, meaning the evidence is thin.",
+  "summary": "The data analyst market in Bangalore features 46 relevant job postings with 17 posted in the last 7 days. Eurofins GSC IT DC leads hiring with 3 postings, while salary data and specific skills show thin evidence with only 5 disclosures and mentions.",
   "insights": [
     {
       "finding": "Adzuna lists 201 ads matching 'Data Analyst' (not checked for relevance).",
-      "postings": 201,
-      "confidence": "Medium"
+      "confidence": "Medium",
+      "postings": 201
     },
     {
-      "finding": "42 relevant postings found; 13 posted in the last 7 days.",
-      "postings": 42,
-      "confidence": "High"
+      "finding": "46 relevant postings found; 17 posted in the last 7 days.",
+      "confidence": "High",
+      "postings": 46
     },
     {
-      "finding": "Top employers: Eurofins GSC IT DC (4), Smiths Detection (2), ascendion (2), Target (2), Euromonitor (2)",
-      "postings": 42,
-      "confidence": "High"
+      "finding": "Top employers: Eurofins GSC IT DC (3), Smiths Detection (2), ascendion (2), Target (2), Euromonitor (2)",
+      "confidence": "High",
+      "postings": 46
     },
     {
-      "finding": "Only 2 postings disclose usable pay, too few for a range.",
-      "postings": 2,
-      "confidence": "Low"
+      "finding": "Median pay INR 1,450,000 per year, middle 50% 1,100,000 to 1,600,000. 11% disclose pay.",
+      "confidence": "Low",
+      "postings": 5
     },
     {
-      "finding": "Most requested skills, out of 8 ads that name any: power bi (4), sql (4), dax (1), power query (1), upi (1)",
-      "postings": 8,
-      "confidence": "Low"
+      "finding": "Most requested skills, out of 11 ads that name any: sql (5), power bi (4), python (2), dax (1), power query (1)",
+      "confidence": "Medium",
+      "postings": 11
     }
   ],
   "recommendations": {
     "job_title": "Data Analyst",
-    "salary_band": "Not enough salary data",
+    "salary_band": "INR 1,100,000 to 1,600,000 (Low confidence, 5 postings)",
     "top_skills": [
-      "power bi",
       "sql",
+      "power bi",
+      "python",
       "dax",
-      "power query",
-      "upi"
+      "power query"
     ]
   },
   "outlook": {
     "rating": "Competitive",
-    "reason": "Judgment is from job ads only, with 42 relevant postings showing many employers after the same profile."
+    "reason": "With 46 relevant postings and 17 posted in the last 7 days, the outlook is judged from job ads only."
   },
   "run_notes": {
     "questions_and_answers": [],
-    "postings_analysed": 81,
+    "postings_analysed": 83,
     "notes": [
       "Fetched 50 of 201 ads matching 'Data Analyst' (Bangalore, 30 days)",
-      "Fetched 7 of 7 ads matching 'Data Analytics Specialist' (Bangalore, 30 days)",
+      "Fetched 8 of 8 ads matching 'Data Analytics Professional' (Bangalore, 30 days)",
       "Fetched 30 of 30 ads matching 'BI Analyst' (Bangalore, 30 days)",
-      "81 unique postings collected, 42 judged relevant.",
+      "83 unique postings collected, 46 judged relevant.",
       "Adzuna descriptions are shortened, so skill counts are likely too low."
     ]
   }

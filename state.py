@@ -40,6 +40,40 @@ class Narrative(BaseModel):
     outlook_reason: str = Field(description="One line, based only on the figures given")
 
 
+class Insight(BaseModel):
+    finding: str
+    confidence: Literal["High", "Medium", "Low"]
+    postings: int = Field(ge=0, description="How many postings are behind the finding")
+
+
+class Recommendations(BaseModel):
+    job_title: str
+    salary_band: str
+    top_skills: list[str]
+
+
+class Outlook(BaseModel):
+    rating: Literal["Favourable", "Competitive", "Hard to fill"]
+    reason: str
+
+
+class RunNotes(BaseModel):
+    questions_and_answers: list[dict]
+    postings_analysed: int
+    notes: list[str]
+
+
+class MarketBrief(BaseModel):
+    """The final output. Building it validates every field."""
+    role: str
+    location: str
+    summary: str
+    insights: list[Insight]
+    recommendations: Recommendations
+    outlook: Outlook
+    run_notes: RunNotes
+
+
 class ScoutState(TypedDict, total=False):
     user_input: str          # the original request, never changed
     request: dict            # HiringRequest as a plain dict

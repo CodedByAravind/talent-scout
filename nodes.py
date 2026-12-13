@@ -6,7 +6,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.types import interrupt
 
 from analysis import ALIASES, confidence, keyword_skills, market_stats
-from state import BatchReview, HiringRequest, Narrative, ScoutState
+from state import BatchReview, HiringRequest, MarketBrief, Narrative, ScoutState
 from tools import search_jobs
 
 MAX_CLARIFY_ROUNDS = 2
@@ -253,4 +253,4 @@ The outlook reason must quote at least one figure. There is no data on candidate
         "run_notes": {"questions_and_answers": state.get("qa", []),
                       "postings_analysed": len(state.get("reviews", {})), "notes": notes},
     }
-    return {"brief": brief}
+    return {"brief": MarketBrief(**brief).model_dump()}
