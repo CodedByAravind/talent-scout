@@ -36,15 +36,18 @@ def search_jobs(title: str, country_code: str, location: str = "", max_days_old:
                 error = f"HTTP {response.status_code}"
             elif response.status_code != 200:
                 # not worth retrying: bad key, bad country, bad request
-                return f"Search failed: HTTP {response.status_code}", []
+                return f"Search failed: HTTP {response.status_code}", {"jobs": [], "total": 0}
             else:
-                jobs = [_clean(j) for j in response.json().get("results", [])]
-                return f"Found {len(jobs)} postings for '{title}'", jobs
+                data = response.json()
+                jobs = [_clean(j) for j in data.get("results", [])]
+                total = data.get("count", len(jobs))
+                return (f"Fetched {len(jobs)} of {total} ads matching '{title}'",
+                        {"jobs": jobs, "total": total})
         except (requests.RequestException, ValueError) as exc:
             # keep only the error type: the full message contains the API key
             error = type(exc).__name__
         time.sleep(2 ** attempt)
-    return f"Search failed after 3 tries: {error}", []
+    return f"Search failed after 3 tries: {error}", {"jobs": [], "total": 0}
 
 
 def _clean(job: dict) -> dict:

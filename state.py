@@ -47,6 +47,7 @@ class ScoutState(TypedDict, total=False):
     clarify_rounds: int      # stops us asking forever
     postings: list[dict]     # de-duplicated job ads
     reviews: dict            # posting id -> {"relevant": bool, "skills": [...]}
+    ads_matched: int         # largest total Adzuna reported for one title
     retries: int             # how many times the search was broadened
     notes: list[str]         # assumptions and errors, for the brief's run notes
     brief: dict              # the final result

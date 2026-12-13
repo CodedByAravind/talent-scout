@@ -1,4 +1,5 @@
 """Plain Python maths, so every number in the brief traces back to postings."""
+import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from statistics import quantiles
@@ -10,6 +11,18 @@ ALIASES = {"postgres": "postgresql", "js": "javascript", "reactjs": "react", "re
            "microsoft excel": "excel", "golang": "go", "k8s": "kubernetes",
            "amazon web services": "aws"}
 MIN_SALARIES = 5
+KNOWN_SKILLS = ["python", "java", "javascript", "typescript", "sql", "c++", "c#", "react",
+                "angular", "node.js", "spring boot", "django", "aws", "azure", "gcp", "docker",
+                "kubernetes", "git", "excel", "power bi", "tableau", "dax", "power query",
+                "postgresql", "mysql", "mongodb", "spark", "snowflake", "sap", "machine learning",
+                "statistics"]
+
+
+def keyword_skills(text: str) -> set[str]:
+    """Known skills written as whole words in the ad ("java" does not match "javascript")."""
+    text = text.lower()
+    return {s for s in KNOWN_SKILLS
+            if re.search(rf"(?<![a-z0-9]){re.escape(s)}(?![a-z0-9+#])", text)}
 
 
 def confidence(count: int) -> str:
