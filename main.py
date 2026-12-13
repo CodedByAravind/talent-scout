@@ -6,10 +6,12 @@ from dotenv import load_dotenv
 from langgraph.types import Command
 
 from graph import build_graph
+from report import save, to_markdown
 
 
 def main():
     load_dotenv()
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles
     graph = build_graph()
     config = {"configurable": {"thread_id": str(uuid.uuid4())}}
     user_input = " ".join(sys.argv[1:]) or input("Hiring request: ")
@@ -20,15 +22,9 @@ def main():
         answers = [input(f"{q}\n> ") for q in questions]
         result = graph.invoke(Command(resume=answers), config)  # same thread
 
-    print("\nUnderstood as:", result["request"]["role"], "|",
-          result["request"]["location"] or "whole country", "|",
-          result["request"]["country_code"])
-    for note in result.get("notes", []):
-        print("-", note)
-    postings = result["postings"]
-    print(f"\n{len(postings)} unique postings. First 5:")
-    for job in postings[:5]:
-        print(f"  {job['title']} | {job['company']} | {job['location']}")
+    brief = result["brief"]
+    print("\n" + to_markdown(brief))
+    print("Saved to", save(brief))
 
 
 if __name__ == "__main__":

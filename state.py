@@ -22,10 +22,31 @@ class HiringRequest(BaseModel):
     )
 
 
+class PostingReview(BaseModel):
+    number: int = Field(description="The posting's number in the list")
+    relevant: bool = Field(description="Is this really the requested job?")
+    skills: list[str] = Field(description="Skills the ad text actually names; empty if none")
+
+
+class BatchReview(BaseModel):
+    reviews: list[PostingReview]
+
+
+class Narrative(BaseModel):
+    """The only parts of the brief the LLM writes. All numbers come from Python."""
+    summary: str = Field(description="2-3 sentences on the market for this role and location")
+    job_title: str = Field(description="Suggested job title for the ad")
+    outlook: Literal["Favourable", "Competitive", "Hard to fill"]
+    outlook_reason: str = Field(description="One line, based only on the figures given")
+
+
 class ScoutState(TypedDict, total=False):
     user_input: str          # the original request, never changed
     request: dict            # HiringRequest as a plain dict
     qa: list[dict]           # [{"question": ..., "answer": ...}]
     clarify_rounds: int      # stops us asking forever
     postings: list[dict]     # de-duplicated job ads
+    reviews: dict            # posting id -> {"relevant": bool, "skills": [...]}
+    retries: int             # how many times the search was broadened
     notes: list[str]         # assumptions and errors, for the brief's run notes
+    brief: dict              # the final result
