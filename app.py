@@ -1,6 +1,7 @@
 """Web UI. Run:  streamlit run app.py"""
 import json
 import os
+import re
 import uuid
 
 import streamlit as st
@@ -19,6 +20,18 @@ except FileNotFoundError:
 
 st.set_page_config(page_title="Talent Market Scout")
 st.title("Talent Market Scout")
+
+
+CONFIDENCE_COLOURS = {"High": "green", "Medium": "orange", "Low": "red"}
+OUTLOOK_COLOURS = {"Favourable": "green", "Competitive": "orange", "Hard to fill": "red"}
+
+
+def add_colours(markdown):
+    """Coloured badges for the screen only. Downloaded files stay plain."""
+    markdown = re.sub(r"(High|Medium|Low) confidence",
+                      lambda m: f":{CONFIDENCE_COLOURS[m[1]]}-badge[{m[0]}]", markdown)
+    return re.sub(r"\*\*(Favourable|Competitive|Hard to fill)\*\*",
+                  lambda m: f":{OUTLOOK_COLOURS[m[1]]}-badge[**{m[1]}**]", markdown)
 
 
 def run(value):
@@ -61,6 +74,6 @@ if result and "__interrupt__" in result:
 elif result:
     brief = result["brief"]
     markdown = to_markdown(brief)
-    st.markdown(markdown)
+    st.markdown(add_colours(markdown))
     st.download_button("Download Markdown", markdown, "brief.md")
     st.download_button("Download JSON", json.dumps(brief, indent=2), "brief.json")
