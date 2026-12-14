@@ -5,7 +5,7 @@ A human-in-the-loop agent, built with LangGraph and LangChain, that turns a hiri
 demand, pay, skills and how hard the role may be to hire.
 
 - **Live app:** https://talent-scout-fqse7dg8glwjqehiduribw.streamlit.app/
-- **Demo video:** _ADD LINK HERE_
+- **Demo video:** https://www.loom.com/share/b27ffdd9ca864dcab492dac9db67d0b6
 - **Write-up:** [WRITEUP.md](WRITEUP.md)
 - **Sample runs:** [samples/](samples/)
 
