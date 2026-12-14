@@ -38,6 +38,7 @@ A node re-runs from its start on resume, so the pause nodes contain no model or 
 - **Free-tier limits.** I hit the 20 requests a day limit on one model during testing. Retries and a fallback
   model help, but do not remove the limit.
 - **Zero results** still carry a placeholder outlook, labelled as having no evidence.
+- Each search reads only the first 50 results, so the agent can widen to the whole country before checking every local ad.
 
 ## What's next
 
