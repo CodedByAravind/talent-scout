@@ -49,13 +49,20 @@ def run(todo):
     st.session_state.page (what is on screen) changes only when a run finishes,
     so pressing Stop leaves you on the page you came from.
     """
-    graph, config = st.session_state.graph, new_config()
+    graph = st.session_state.graph
     value = todo.get("input")
-    if "resume" in todo:
-        # Answer on a NEW thread, rebuilt from the saved pause. A thread that was
-        # stopped halfway would otherwise carry on with the previous answer.
-        graph.update_state(config, todo["saved"], as_node=todo["after"])
-        graph.invoke(None, config)  # stops at the same pause, with no model calls
+    if "resume" not in todo:
+        config = new_config()
+    else:
+        page = todo["page"]
+        if page["answered"]:
+            # This pause was already answered and the run was stopped. Rebuild the pause
+            # on a new thread, or the old answer would be reused.
+            page["config"] = new_config()
+            graph.update_state(page["config"], page["saved"], as_node=page["after"])
+            graph.invoke(None, page["config"])  # stops at the same pause, no model calls
+        page["answered"] = True
+        config = page["config"]  # normally the same thread that paused
         value = Command(resume=todo["resume"])
 
     pause = None
@@ -71,14 +78,14 @@ def run(todo):
     values = graph.get_state(config).values
     if pause:
         after = "intake" if "questions" in pause else "plan_search"
-        st.session_state.page = {"pause": pause, "saved": values, "after": after}
+        st.session_state.page = {"pause": pause, "saved": values, "after": after,
+                                 "config": config, "answered": False}
     else:
         st.session_state.page = {"brief": values["brief"]}
 
 
 def submit(resume):
-    page = st.session_state.page
-    st.session_state.todo = {"resume": resume, "saved": page["saved"], "after": page["after"]}
+    st.session_state.todo = {"resume": resume, "page": st.session_state.page}
     st.rerun()
 
 
