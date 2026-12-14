@@ -1,6 +1,6 @@
 # Talent Market Scout Agent: write-up
 
-Aravind N S · [Code](https://github.com/CodedByAravind/talent-scout) · [Live app](https://talent-scout-fqse7dg8glwjqehiduribw.streamlit.app/) · Demo: _ADD LINK HERE_
+Aravind N S · [Code](https://github.com/CodedByAravind/talent-scout) · [Live app](https://talent-scout-fqse7dg8glwjqehiduribw.streamlit.app/) · Demo: https://www.loom.com/share/b27ffdd9ca864dcab492dac9db67d0b6
 
 ## Architecture
 
