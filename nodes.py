@@ -13,6 +13,8 @@ MAX_CLARIFY_ROUNDS = 2
 MIN_RELEVANT = 20
 MAX_RETRIES = 2
 BATCH_SIZE = 40
+COUNTRY_NAMES = {"in": "India", "us": "United States", "gb": "United Kingdom", "au": "Australia",
+                 "ca": "Canada", "de": "Germany", "fr": "France", "sg": "Singapore"}
 
 
 def get_llm(model=None):
@@ -208,7 +210,10 @@ def write_brief(state: ScoutState):
     jobs = relevant_jobs(state)
     stats = market_stats(jobs, state.get("reviews", {}), request["country_code"])
     location, days = search_scope(state)
-    where = location or f"country '{request['country_code']}'"
+    country = COUNTRY_NAMES.get(request["country_code"], request["country_code"].upper())
+    asked = state["plan"]["location"]
+    widened = bool(asked) and not location  # the city was dropped to find enough ads
+    where = f"{country} (widened from {asked})" if widened else location or country
     total, pay = len(jobs), stats["salary"]
 
     notes = list(state.get("notes", []))
@@ -275,6 +280,10 @@ The outlook reason must quote at least one figure. There is no data on candidate
                                 "See the run notes.",
                      "job_title": request["role"], "outlook": "Hard to fill",
                      "outlook_reason": "No evidence: placeholder rating only."}
+
+    if widened:  # said by code, so it can never be left out
+        narrative["summary"] = (f"Too few relevant ads were found for {asked} alone, so these figures "
+                                f"cover all of {country}. " + narrative["summary"])
 
     brief = {
         "role": request["role"], "location": where,
